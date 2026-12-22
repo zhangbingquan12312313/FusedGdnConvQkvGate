@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.o
+*.so
+build/
+tests/generated_data/
+profiler*/
+*.log
