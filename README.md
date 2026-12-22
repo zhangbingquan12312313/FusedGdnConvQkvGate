@@ -16,6 +16,49 @@ the [GitCode repository](https://gitcode.com/2301_79717163/FusedGdnConvQkvGate).
 
 ---
 
+## Project origin and authorship
+
+This repository is my solution to the community operator-development task
+**"FusedGdnConvQkvGate operator development"**, published on Huawei's HiAscend task center as an
+xLLM community task (December 2026). The task asks for a single fused operator covering the Gated
+DeltaNet linear-attention front-end on **Ascend Atlas 800T A3**, developed with Ascend C / ACLNN
+and the xllm-ops engineering conventions.
+
+**Provided with the task (reference assets, kept unmodified):**
+
+- the operator specification: input/output tensors, attributes, dtype combinations, numerical
+  semantics and the input contract for in-place cache slots;
+- the case definitions `case.json` / `case_list.json` / `op.json`;
+- the input generator `generate_data.py` and the CPU reference `golden.py`;
+- the 66 accuracy cases and 16 performance cases, plus the baseline timing table in the task
+  specification (§3.3).
+
+These reference files are included under `xllm_ops/fused_gdn_conv_qkv_gate/tests/` so the
+generate → verify → profile flow is reproducible from this repository alone.
+
+**Implemented in this repository (my own work):**
+
+- the complete xllm-ops operator project: OpDef, InferShape/InferDataType, tiling and UB planning,
+  and the Ascend C kernel (`op_host/`, `op_kernel/`);
+- the ACLNN test runner and tooling (`tests/gdn_runner.cpp`, `gdn_op.py`, `run_all.py`,
+  `run_one.py`, `check_case.py`, `extra_tests.py`, `perf_bench.py`, `example/example_call.py`);
+- the design document, accuracy / performance / memory verification, performance tuning and the
+  acceptance reports.
+
+**Submission and status:**
+
+- Upstream merge request: **[xLLM-AI/xllm-ops PR #167](https://github.com/xLLM-AI/xllm-ops/pull/167)**
+  (open; 23 files, all under `xllm_ops/fused_gdn_conv_qkv_gate/`).
+- Full self-test package and acceptance artifacts (66-case inputs/goldens via Git LFS, profiler
+  traces, `task_submission/` reports):
+  [GitCode repository](https://gitcode.com/2301_79717163/FusedGdnConvQkvGate).
+- Scope note: all results here were measured on a single Ascend Atlas 800T A3 card with CANN 9.2.2.
+  `vllm-ascend` was not deployed in the test environment, so speedups use the task-spec baseline
+  values (§3.3) and this calibration caveat is stated in the reports. The upstream PR is open and
+  has not been merged yet.
+
+---
+
 ## Background
 
 Gated DeltaNet is a linear-attention architecture used in modern long-context LLM inference. Before
